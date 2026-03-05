@@ -174,7 +174,7 @@ await page.pause();  // 会暂停并打开调试器
 
 ```env
 # 测试环境
-TEST_BASE_URL=https://cms-test.ffff.team/
+TEST_BASE_URL=https://cms-test.colff.team/
 
 # 预发布环境
 # TEST_BASE_URL=https://cms-staging.ffff.team/

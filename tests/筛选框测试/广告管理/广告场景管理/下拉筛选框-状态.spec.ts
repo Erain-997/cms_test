@@ -1,0 +1,22 @@
+/**
+ * 广告场景管理下拉框筛选功能测试 - 状态
+ * 广告场景管理 Dropdown Filter Testing - 状态
+ * 
+ * 基于集中配置自动生成
+ * Auto-generated from centralized configuration
+ * 
+ * 配置 ID: advertisement-scene-status
+ * 导航路径: 广告管理 > 广告场景管理
+ * 
+ * 运行命令：
+ * npx playwright test <此文件路径>
+ */
+
+import { getFilterTestConfig } from '../../../filter_testing/filterTestConfig';
+import { createFilterTestSuite } from '../../../filter_testing/filterTestRunner';
+
+// 从配置中获取测试配置
+const config = getFilterTestConfig('advertisement-scene-status');
+
+// 创建测试套件
+createFilterTestSuite(config);

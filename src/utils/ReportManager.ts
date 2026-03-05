@@ -394,6 +394,49 @@ export class ReportManager implements IReportManager {
   }
 
   /**
+   * 使用已存在的报告目录初始化
+   * 
+   * @param existingPath - 已存在的报告目录路径
+   * @throws {Error} 如果目录不存在
+   */
+  initializeFromExisting(existingPath: string): void {
+    if (!fs.existsSync(existingPath)) {
+      throw new Error(`Report folder does not exist: ${existingPath}`);
+    }
+
+    // 从已存在的路径构建结构对象
+    this.structure = {
+      root: existingPath,
+      artifacts: path.join(existingPath, 'artifacts'),
+      videos: path.join(existingPath, 'videos'),
+      screenshots: path.join(existingPath, 'screenshots'),
+      traces: path.join(existingPath, 'traces'),
+      midsceneCache: path.join(existingPath, 'midscene-cache'),
+      logs: path.join(existingPath, 'logs'),
+      htmlReport: path.join(existingPath, 'html-report'),
+      resultsJson: path.join(existingPath, 'results.json'),
+      metadata: path.join(existingPath, 'metadata.json')
+    };
+
+    // 确保所有子目录存在
+    const subdirs = [
+      this.structure.artifacts,
+      this.structure.videos,
+      this.structure.screenshots,
+      this.structure.traces,
+      this.structure.midsceneCache,
+      this.structure.logs,
+      this.structure.htmlReport
+    ];
+
+    for (const dir of subdirs) {
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+    }
+  }
+
+  /**
    * 获取报告文件夹路径
    * 
    * @returns 报告根目录路径

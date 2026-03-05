@@ -991,7 +991,7 @@ const result = await RetryHelper.retry(
 export const testConfig: TestConfig = {
   environments: {
     test: {
-      baseUrl: 'https://cms-test.ffff.team/',
+      baseUrl: 'https://cms-test.colff.team/',
       credentials: {
         username: process.env.TEST_USERNAME || '子游-所有角色',
         password: process.env.TEST_PASSWORD || '66666'

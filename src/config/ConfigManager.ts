@@ -110,7 +110,7 @@ export class ConfigManager {
     return {
       environments: {
         [env]: {
-          baseUrl: process.env[`${env.toUpperCase()}_BASE_URL`] || process.env.TEST_BASE_URL || 'https://cms-test.ffff.team/',
+          baseUrl: process.env[`${env.toUpperCase()}_BASE_URL`] || process.env.TEST_BASE_URL || 'https://cms-test.colff.team/',
           credentials: {
             username: process.env[`${env.toUpperCase()}_USERNAME`] || process.env.TEST_USERNAME || '子游-所有角色',
             password: process.env[`${env.toUpperCase()}_PASSWORD`] || process.env.TEST_PASSWORD || '66666'
@@ -158,5 +158,63 @@ export class ConfigManager {
    */
   static clearCache(): void {
     this.cache.clear();
+  }
+  
+  /**
+   * Generate dynamic test data
+   */
+  static generateTimestamp(format: 'unix' | 'iso' | 'readable' = 'iso'): string {
+    const now = new Date();
+    
+    switch (format) {
+      case 'unix':
+        return now.getTime().toString();
+      case 'iso':
+        return now.toISOString();
+      case 'readable':
+        return now.toLocaleString('zh-CN', { 
+          year: 'numeric', 
+          month: '2-digit', 
+          day: '2-digit', 
+          hour: '2-digit', 
+          minute: '2-digit', 
+          second: '2-digit' 
+        });
+      default:
+        return now.toISOString();
+    }
+  }
+  
+  /**
+   * Generate random string
+   * @param length String length
+   * @param charset Character set (alphanumeric, alpha, numeric, hex)
+   */
+  static generateRandomString(length: number = 8, charset: 'alphanumeric' | 'alpha' | 'numeric' | 'hex' = 'alphanumeric'): string {
+    const charsets = {
+      alphanumeric: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
+      alpha: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+      numeric: '0123456789',
+      hex: '0123456789ABCDEF'
+    };
+    
+    const chars = charsets[charset];
+    let result = '';
+    
+    for (let i = 0; i < length; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    
+    return result;
+  }
+  
+  /**
+   * Generate unique test identifier
+   * @param prefix Prefix for the identifier
+   */
+  static generateTestId(prefix: string = 'TEST'): string {
+    const timestamp = Date.now().toString(36);
+    const random = this.generateRandomString(4, 'alphanumeric').toUpperCase();
+    return `${prefix}_${timestamp}_${random}`;
   }
 }

@@ -6,25 +6,32 @@ dotenv.config();
 
 const isCI = process.env.CI === 'true';
 
-// Initialize ReportManager
-const reportManager = new ReportManager({
-  baseDir: 'test-reports',
-  timestampFormat: 'YYYY-MM-DD_HH-mm-ss',
-  includeMetadata: true,
-  cleanupOldReports: false,
-  maxReportsToKeep: 10
-});
+// Initialize ReportManager ONCE for the entire test run
+// Use environment variable if already set, otherwise create new report folder
+if (!process.env.REPORT_FOLDER) {
+  const reportManager = new ReportManager({
+    baseDir: 'test-reports',
+    timestampFormat: 'YYYY-MM-DD_HH-mm-ss',
+    includeMetadata: true,
+    cleanupOldReports: false,
+    maxReportsToKeep: 10
+  });
+  
+  const reportFolder = reportManager.initialize();
+  process.env.REPORT_FOLDER = reportFolder;
+  
+  console.log(`[Config] Initialized report folder: ${reportFolder}`);
+}
 
-// Initialize report structure (or use environment variable override)
-const reportFolder = process.env.REPORT_FOLDER || reportManager.initialize();
+const reportFolder = process.env.REPORT_FOLDER!;
 
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
   
   // Parallel execution
-  fullyParallel: true,
-  workers: isCI ? 2 : 4,
+  fullyParallel: false,  // Disable parallel execution to ensure single report
+  workers: 1,
   
   // Retry strategy
   retries: isCI ? 2 : 0,
@@ -45,28 +52,25 @@ export default defineConfig({
   // Global setup and teardown
   use: {
     // Base URL
-    baseURL: process.env.TEST_BASE_URL || 'https://cms-test.ffff.team/',
+    baseURL: process.env.TEST_BASE_URL || 'https://cms-test.colff.team/',
     
     // Browser options
     headless: process.env.HEADLESS === 'true' || isCI,
-    viewport: { width: 1280, height: 768 },
+    viewport: { width: 1920, height: 1080 }, // 使用更大的视口
     
     // Screenshot on failure - save to dedicated screenshots folder
-    // Note: Actual path configuration happens in BrowserManager (task 2.2)
     screenshot: {
       mode: 'only-on-failure',
       fullPage: true
     },
     
     // Video recording - save to dedicated videos folder
-    // Note: Actual path configuration happens in BrowserManager (task 2.2)
     video: {
       mode: isCI ? 'retain-on-failure' : 'on',
-      size: { width: 1280, height: 768 }
+      size: { width: 1920, height: 1080 } // 使用更大的视频尺寸
     },
     
     // Trace on failure - save to dedicated traces folder
-    // Note: Traces are saved to outputDir by Playwright
     trace: {
       mode: 'retain-on-failure',
       screenshots: true,
@@ -102,7 +106,7 @@ export default defineConfig({
   ],
   
   // Output folder - all test artifacts go here
-  outputDir: reportManager.getArtifactsPath(),
+  outputDir: `${reportFolder}/artifacts`,
   
   // Web server (if needed)
   // webServer: {

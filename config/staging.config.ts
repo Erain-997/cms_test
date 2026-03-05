@@ -16,8 +16,8 @@ export const stagingConfig: TestConfig = {
   browser: {
     headless: process.env.HEADLESS === 'true' || process.env.CI === 'true',
     viewport: {
-      width: 1280,
-      height: 768
+      width: 1920,
+      height: 1080
     },
     args: ['--no-sandbox', '--disable-setuid-sandbox']
   },

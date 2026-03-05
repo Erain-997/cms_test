@@ -4,10 +4,11 @@
   "description": "Enterprise-level CMS automation testing framework based on Playwright + Midscene + TypeScript",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
-    "test:headed": "playwright test --headed",
+    "test": "bash scripts/run-test-with-report.sh",
+    "test:headed": "bash scripts/run-test-with-report.sh --headed",
     "test:debug": "playwright test --debug",
     "test:ui": "playwright test --ui",
+    "test:simple": "bash scripts/run-test-with-report.sh tests/content-group-filter-simple.spec.ts",
     "test:report": "npx tsx scripts/view-latest-report.ts --open",
     "run:user-management": "npx tsx scripts/run-user-management.ts",
     "run:login": "npx tsx scripts/run-login-only.ts",

@@ -37,8 +37,20 @@ export class LoginPage extends BasePage {
     this.logger.info(`开始登录，用户名: ${username}`);
     
     // Navigate to login page
-    const baseUrl = this.config.environments.test?.baseUrl || 'https://cms-test.ffff.team/';
-    await this.goto(baseUrl, { waitUntil: 'networkidle' });
+    const baseUrl = this.config.environments.test?.baseUrl || 'https://cms-test.colff.team/';
+    this.logger.info(`导航到登录页面: ${baseUrl}`);
+    
+    try {
+      // 使用 domcontentloaded 而不是 networkidle，避免等待所有网络请求完成
+      await this.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+      this.logger.info('✓ 页面加载完成');
+      
+      // 额外等待一下确保页面元素渲染
+      await this.sleep(1000);
+    } catch (error) {
+      this.logger.error('页面导航失败', error as Error);
+      throw error;
+    }
     
     // Switch to password login
     await this.switchToPasswordLogin();

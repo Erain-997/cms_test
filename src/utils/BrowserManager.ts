@@ -12,7 +12,7 @@ export class BrowserManager {
   private context: BrowserContext | null = null;
   private page: Page | null = null;
   private agent: PlaywrightAgent | null = null;
-  private reportFolder: string;
+  private reportFolder: string = ''; // 初始化为空字符串
   
   /**
    * Initialize browser with configuration
@@ -30,16 +30,21 @@ export class BrowserManager {
     // Create report folder structure
     this.createReportFolders();
     
-    // Launch browser
+    // Launch browser with maximized window
     this.browser = await chromium.launch({
       headless: config.headless,
-      args: config.args,
+      args: [
+        ...(config.args || []),
+        // '--start-maximized' // 启动时最大化窗口
+      ],
       slowMo: config.slowMo
     });
     
     // Create context with video recording if enabled
     const contextOptions: any = {
-      viewport: config.viewport
+      viewport: config.headless 
+        ? config.viewport  // 无头模式使用配置的视口
+        : { width: 1920, height: 1080 } // 有头模式使用大视口
     };
     
     if (videoConfig?.enabled) {
@@ -54,11 +59,34 @@ export class BrowserManager {
     // Create page
     this.page = await this.context.newPage();
     
-    // Initialize Midscene agent with custom cache path
+  //   // 设置页面缩放为 80%，让更多内容可见
+  //   try {
+  //     // 方法1: 使用 CDP 设置页面缩放
+  //     const client = await this.context.newCDPSession(this.page);
+  //     await client.send('Emulation.setPageScaleFactor', { pageScaleFactor: 0.8 });
+  //     console.log('[BrowserManager] 页面缩放设置为 80% (CDP)');
+  //   } catch (error) {
+  //     console.warn('[BrowserManager] CDP 缩放失败，尝试 CSS 缩放:', error);
+      
+  //     // 方法2: 使用 CSS zoom 作为备选方案
+  //     try {
+  //       await this.page.addInitScript(() => {
+  //         // @ts-ignore - 这段代码在浏览器中执行
+  //         window.addEventListener('DOMContentLoaded', () => {
+  //           // @ts-ignore
+  //           document.body.style.zoom = '0.8';
+  //         });
+  //       });
+  //       console.log('[BrowserManager] 页面缩放设置为 80% (CSS)');
+  //     } catch (cssError) {
+  //       console.warn('[BrowserManager] CSS 缩放也失败:', cssError);
+  //     }
+  //   }
+    
+    // Initialize Midscene agent with custom cache
     this.agent = new PlaywrightAgent(this.page, {
       cache: {
-        id: 'cms-automation-cache',
-        path: path.join(this.reportFolder, 'midscene-cache')
+        id: 'cms-automation-cache'
       }
     });
   }

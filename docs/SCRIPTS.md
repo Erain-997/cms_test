@@ -189,7 +189,7 @@ npx tsx scripts/my-custom-script.ts
 # 测试环境
 TEST_USERNAME=your_username
 TEST_PASSWORD=your_password
-TEST_BASE_URL=https://cms-test.ffff.team/
+TEST_BASE_URL=https://cms-test.colff.team/
 
 # 运行模式
 HEADLESS=false              # 独立脚本默认有头模式

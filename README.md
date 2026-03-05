@@ -145,7 +145,7 @@ npm run test:report
 # 测试环境
 TEST_USERNAME=your_username
 TEST_PASSWORD=your_password
-TEST_BASE_URL=https://cms-test.ffff.team/
+TEST_BASE_URL=https://cms-test.colff.team/
 
 # 测试配置
 HEADLESS=false              # 是否无头模式
