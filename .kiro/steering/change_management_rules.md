@@ -1,5 +1,6 @@
 ---
 inclusion: auto
+description: 预期要废弃
 ---
 
 # 需求变更管理规范

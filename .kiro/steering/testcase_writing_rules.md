@@ -1,5 +1,6 @@
 ---
 inclusion: auto
+description: "测试用例编写规则"
 ---
 
 # 测试用例编写规范

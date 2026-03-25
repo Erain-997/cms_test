@@ -1,5 +1,6 @@
 ---
 inclusion: auto
+description: "项目规则"
 ---
 
 # AI Test Engineering Global Rules

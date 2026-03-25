@@ -1,5 +1,6 @@
 ---
 inclusion: auto
+description: "需求编写规则"
 ---
 
 # 需求编写规范
